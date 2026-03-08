@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — AI Team Platform{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Submit problems to your AI team and watch them reason in real time</p>
+  </div>
+  <button class="btn btn-primary" id="new-problem-btn">
+    <span>＋</span> New Problem
+  </button>
+</div>
+
+<div class="dashboard-layout">
+
+  <!-- ── LEFT: Problem submission + feed ── -->
+  <div class="dashboard-main">
+
+    <!-- Submit form (hidden by default, shown on button click) -->
+    <div class="submit-card hidden" id="submit-card">
+      <div class="submit-card-header">
+        <span class="submit-card-title">Submit a Problem</span>
+        <button class="icon-btn" id="close-submit">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Assign to Team</label>
+        <div class="agent-selector" id="agent-selector">
+          {% for agent in agents %}
+          <button class="agent-select-btn {% if loop.first %}selected{% endif %}"
+                  data-id="{{ agent.id }}" style="--agent-color: {{ agent.color }}">
+            <span class="agent-select-avatar">{{ agent.avatar }}</span>
+            <span class="agent-select-name">{{ agent.name }}</span>
+            <span class="agent-select-role">{{ agent.role }}</span>
+          </button>
+          {% else %}
+          <p class="empty-hint">No agents yet — <a href="/agents">create one</a></p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="prob-title">Title <span class="field-optional">(optional)</span></label>
+        <input type="text" id="prob-title" class="field-input" placeholder="Short descriptive title…"/>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="prob-desc">Problem Description <span class="field-required">*</span></label>
+        <textarea id="prob-desc" class="field-textarea" rows="4"
+                  placeholder="Describe the problem in detail. The more context you give, the better the reasoning…"></textarea>
+      </div>
+
+      <div class="submit-card-actions">
+        <button class="btn btn-ghost" id="cancel-submit">Cancel</button>
+        <button class="btn btn-primary" id="submit-problem-btn">
+          <span class="btn-icon">▶</span> Submit to Team
+        </button>
+      </div>
+    </div>
+
+    <!-- Problem feed -->
+    <div class="section-header">
+      <span class="section-title">Recent Problems</span>
+      <div class="filter-tabs" id="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="running">Running</button>
+        <button class="filter-tab" data-filter="solved">Solved</button>
+        <button class="filter-tab" data-filter="pending">Pending</button>
+      </div>
+    </div>
+
+    <div class="problem-feed" id="problem-feed">
+      {% for p in problems %}
+      <div class="problem-card" data-status="{{ p.status }}" data-id="{{ p.id }}">
+        <div class="problem-card-top">
+          <div class="problem-agent-badge" style="--agent-color: {{ p.agent_color or '#00f5d4' }}">
+            <span>{{ p.agent_avatar or '🤖' }}</span>
+            <span>{{ p.agent_name or 'Unknown' }}</span>
+          </div>
+          <span class="problem-status status-{{ p.status }}">{{ p.status }}</span>
+        </div>
+        <div class="problem-card-title">{{ p.title }}</div>
+        <div class="problem-card-desc">{{ p.description[:120] }}{% if p.description|length > 120 %}…{% endif %}</div>
+        {% if p.solution %}
+        <div class="problem-card-summary">{{ p.solution.summary }}</div>
+        {% endif %}
+        <div class="problem-card-footer">
+          <span class="problem-card-time">{{ p.created_at[:10] }}</span>
+          <a href="/problems/{{ p.id }}" class="btn btn-sm">View →</a>
+        </div>
+      </div>
+      {% else %}
+      <div class="empty-feed" id="empty-feed">
+        <div class="empty-feed-icon">⊡</div>
+        <div class="empty-feed-title">No problems yet</div>
+        <div class="empty-feed-sub">Submit your first problem using the button above</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- ── RIGHT: Team panel ── -->
+  <aside class="dashboard-side">
+    <div class="section-header">
+      <span class="section-title">Your Teams</span>
+      <a href="/agents" class="btn btn-sm">Manage →</a>
+    </div>
+
+    {% for agent in agents %}
+    <div class="team-card" style="--agent-color: {{ agent.color }}">
+      <div class="team-card-header">
+        <span class="team-avatar">{{ agent.avatar }}</span>
+        <div class="team-info">
+          <div class="team-name">{{ agent.name }}</div>
+          <div class="team-role">{{ agent.role }}</div>
+        </div>
+        <div class="team-count">{{ agent.sub_agents|length }} agents</div>
+      </div>
+      <div class="sub-agents-row">
+        {% for sub in agent.sub_agents %}
+        <div class="sub-agent-chip" title="{{ sub.name }}: {{ sub.specialization }}">
+          <span>{{ sub.avatar }}</span> {{ sub.name }}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <div class="empty-hint">
+      <a href="/agents" class="btn btn-outline" style="width:100%">＋ Create your first team</a>
+    </div>
+    {% endfor %}
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-total">{{ problems|length }}</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num accent" id="stat-solved">{{ problems|selectattr('status','equalto','solved')|list|length }}</div>
+        <div class="stat-label">Solved</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-agents">{{ agents|length }}</div>
+        <div class="stat-label">Teams</div>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

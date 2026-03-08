@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}AI Team Platform{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <!-- <link rel="stylesheet" href="style.css"> -->
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <span class="sidebar-logo-mark">⬡</span>
+      <span class="sidebar-logo-text">AI<span class="accent">Team</span></span>
+    </div>
+    <div class="nav-section-label">Workspace</div>
+    <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">
+      <span class="nav-icon">⊡</span> Dashboard
+    </a>
+    <a href="/agents" class="nav-item {% if request.path.startswith('/agents') %}active{% endif %}">
+      <span class="nav-icon">◈</span> AI-teams
+    </a>
+    <div class="nav-section-label" style="margin-top:auto">System</div>
+    <div class="nav-item api-status-item" id="api-indicator">
+      <span class="nav-icon"><span class="status-dot" id="status-dot"></span></span>
+      <span id="api-status-label">Connecting…</span>
+    </div>
+    <a href="https://openrouter.ai" target="_blank" class="nav-item nav-external">
+      <span class="nav-icon">↗</span> Get API Key
+    </a>
+  </nav>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="toast-stack" id="toast-stack"></div>
+  <div class="modal-backdrop hidden" id="modal-backdrop"></div>
+
+  <script src="{{ url_for('static', filename='js/base.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

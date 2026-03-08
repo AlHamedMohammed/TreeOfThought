@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+{% block title %}Hover Cards — AI Team Platform{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">Hover Cards</h1>
+    <p class="page-subtitle">Interactive cards that reveal dynamic content on hover</p>
+  </div>
+</div>
+
+<!-- ── Section 1: Agent Profile Cards ── -->
+<div class="hc-section">
+  <div class="hc-section-label">Agent Profiles</div>
+  <div class="hc-grid hc-grid-4">
+
+    <div class="hc-agent-card" style="--ac:#e8895a">
+      <div class="hc-agent-glow"></div>
+      <div class="hc-agent-front">
+        <div class="hc-agent-avatar">🧠</div>
+        <div class="hc-agent-name">Strategist</div>
+        <div class="hc-agent-role">Lead Reasoner</div>
+        <div class="hc-agent-status"><span class="hc-dot hc-dot-green"></span> Active</div>
+      </div>
+      <div class="hc-agent-back">
+        <div class="hc-agent-back-title">Capabilities</div>
+        <ul class="hc-capability-list">
+          <li><span class="hc-cap-icon">◈</span> Tree-of-Thought reasoning</li>
+          <li><span class="hc-cap-icon">◈</span> Multi-step planning</li>
+          <li><span class="hc-cap-icon">◈</span> Hypothesis generation</li>
+          <li><span class="hc-cap-icon">◈</span> Solution evaluation</li>
+        </ul>
+        <div class="hc-agent-metric">
+          <span>Success rate</span><span class="hc-metric-val">94%</span>
+        </div>
+        <a href="/agents" class="hc-cta">View Agent →</a>
+      </div>
+    </div>
+
+    <div class="hc-agent-card" style="--ac:#3dd9c6">
+      <div class="hc-agent-glow"></div>
+      <div class="hc-agent-front">
+        <div class="hc-agent-avatar">🔬</div>
+        <div class="hc-agent-name">Analyst</div>
+        <div class="hc-agent-role">Data Specialist</div>
+        <div class="hc-agent-status"><span class="hc-dot hc-dot-green"></span> Active</div>
+      </div>
+      <div class="hc-agent-back">
+        <div class="hc-agent-back-title">Capabilities</div>
+        <ul class="hc-capability-list">
+          <li><span class="hc-cap-icon">◈</span> Statistical analysis</li>
+          <li><span class="hc-cap-icon">◈</span> Pattern recognition</li>
+          <li><span class="hc-cap-icon">◈</span> Data synthesis</li>
+          <li><span class="hc-cap-icon">◈</span> Anomaly detection</li>
+        </ul>
+        <div class="hc-agent-metric">
+          <span>Success rate</span><span class="hc-metric-val">88%</span>
+        </div>
+        <a href="/agents" class="hc-cta">View Agent →</a>
+      </div>
+    </div>
+
+    <div class="hc-agent-card" style="--ac:#8b5cf6">
+      <div class="hc-agent-glow"></div>
+      <div class="hc-agent-front">
+        <div class="hc-agent-avatar">⚡</div>
+        <div class="hc-agent-name">Optimizer</div>
+        <div class="hc-agent-role">Performance Lead</div>
+        <div class="hc-agent-status"><span class="hc-dot hc-dot-amber"></span> Busy</div>
+      </div>
+      <div class="hc-agent-back">
+        <div class="hc-agent-back-title">Capabilities</div>
+        <ul class="hc-capability-list">
+          <li><span class="hc-cap-icon">◈</span> Resource optimization</li>
+          <li><span class="hc-cap-icon">◈</span> Constraint solving</li>
+          <li><span class="hc-cap-icon">◈</span> Speed benchmarking</li>
+          <li><span class="hc-cap-icon">◈</span> Trade-off analysis</li>
+        </ul>
+        <div class="hc-agent-metric">
+          <span>Success rate</span><span class="hc-metric-val">91%</span>
+        </div>
+        <a href="/agents" class="hc-cta">View Agent →</a>
+      </div>
+    </div>
+
+    <div class="hc-agent-card" style="--ac:#f59e0b">
+      <div class="hc-agent-glow"></div>
+      <div class="hc-agent-front">
+        <div class="hc-agent-avatar">🛡️</div>
+        <div class="hc-agent-name">Validator</div>
+        <div class="hc-agent-role">Quality Assurance</div>
+        <div class="hc-agent-status"><span class="hc-dot hc-dot-red"></span> Idle</div>
+      </div>
+      <div class="hc-agent-back">
+        <div class="hc-agent-back-title">Capabilities</div>
+        <ul class="hc-capability-list">
+          <li><span class="hc-cap-icon">◈</span> Solution verification</li>
+          <li><span class="hc-cap-icon">◈</span> Edge case testing</li>
+          <li><span class="hc-cap-icon">◈</span> Logical consistency</li>
+          <li><span class="hc-cap-icon">◈</span> Confidence scoring</li>
+        </ul>
+        <div class="hc-agent-metric">
+          <span>Success rate</span><span class="hc-metric-val">97%</span>
+        </div>
+        <a href="/agents" class="hc-cta">View Agent →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Section 2: Stat / Metric Lift Cards ── -->
+<div class="hc-section">
+  <div class="hc-section-label">Live Metrics</div>
+  <div class="hc-grid hc-grid-3">
+
+    <div class="hc-metric-card" style="--mc:#3dd9c6">
+      <div class="hc-metric-icon">📊</div>
+      <div class="hc-metric-main">
+        <div class="hc-metric-number">247</div>
+        <div class="hc-metric-title">Problems Solved</div>
+      </div>
+      <div class="hc-metric-reveal">
+        <div class="hc-sparkline">
+          <svg viewBox="0 0 120 40" preserveAspectRatio="none">
+            <polyline points="0,35 20,28 40,32 60,18 80,22 100,10 120,6"
+              fill="none" stroke="var(--mc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="0,40 0,35 20,28 40,32 60,18 80,22 100,10 120,6 120,40"
+              fill="var(--mc)" fill-opacity="0.12"/>
+          </svg>
+        </div>
+        <div class="hc-metric-sub">↑ 18% vs last week</div>
+      </div>
+    </div>
+
+    <div class="hc-metric-card" style="--mc:#e8895a">
+      <div class="hc-metric-icon">🧩</div>
+      <div class="hc-metric-main">
+        <div class="hc-metric-number">12</div>
+        <div class="hc-metric-title">Active Agents</div>
+      </div>
+      <div class="hc-metric-reveal">
+        <div class="hc-agent-bars">
+          <div class="hc-bar-row"><span>Strategists</span><div class="hc-bar"><div class="hc-bar-fill" style="width:75%"></div></div><span>3</span></div>
+          <div class="hc-bar-row"><span>Analysts</span><div class="hc-bar"><div class="hc-bar-fill" style="width:50%"></div></div><span>2</span></div>
+          <div class="hc-bar-row"><span>Validators</span><div class="hc-bar"><div class="hc-bar-fill" style="width:100%"></div></div><span>4</span></div>
+          <div class="hc-bar-row"><span>Optimizers</span><div class="hc-bar"><div class="hc-bar-fill" style="width:25%"></div></div><span>3</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hc-metric-card" style="--mc:#8b5cf6">
+      <div class="hc-metric-icon">⏱️</div>
+      <div class="hc-metric-main">
+        <div class="hc-metric-number">4.2s</div>
+        <div class="hc-metric-title">Avg. Response Time</div>
+      </div>
+      <div class="hc-metric-reveal">
+        <div class="hc-radial-wrap">
+          <svg viewBox="0 0 80 80" class="hc-radial">
+            <circle cx="40" cy="40" r="30" fill="none" stroke="var(--bg-3)" stroke-width="6"/>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="var(--mc)" stroke-width="6"
+              stroke-dasharray="113 188" stroke-dashoffset="28" stroke-linecap="round"/>
+            <text x="40" y="45" text-anchor="middle" fill="var(--mc)" font-size="14" font-family="var(--font-mono)">60%</text>
+          </svg>
+        </div>
+        <div class="hc-metric-sub">Within SLA target</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Section 3: Feature / Info Slide Cards ── -->
+<div class="hc-section">
+  <div class="hc-section-label">Platform Features</div>
+  <div class="hc-grid hc-grid-3">
+
+    <div class="hc-feature-card">
+      <div class="hc-feature-bg" style="background: radial-gradient(circle at 30% 40%, #e8895a18 0%, transparent 70%)"></div>
+      <div class="hc-feature-icon" style="color:#e8895a">🌳</div>
+      <div class="hc-feature-name">Tree of Thought</div>
+      <div class="hc-feature-tagline">Branching multi-path reasoning engine</div>
+      <div class="hc-feature-body">
+        <p>Agents explore multiple reasoning branches simultaneously, evaluating each path before converging on the most confident solution.</p>
+        <div class="hc-tag-row">
+          <span class="hc-tag" style="--tc:#e8895a">Reasoning</span>
+          <span class="hc-tag" style="--tc:#e8895a">Multi-path</span>
+          <span class="hc-tag" style="--tc:#e8895a">Evaluation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hc-feature-card">
+      <div class="hc-feature-bg" style="background: radial-gradient(circle at 70% 30%, #3dd9c618 0%, transparent 70%)"></div>
+      <div class="hc-feature-icon" style="color:#3dd9c6">🔄</div>
+      <div class="hc-feature-name">Real-time Streaming</div>
+      <div class="hc-feature-tagline">Watch thought chains form live</div>
+      <div class="hc-feature-body">
+        <p>Server-sent events push each reasoning step directly to your browser as the agent thinks, providing complete transparency.</p>
+        <div class="hc-tag-row">
+          <span class="hc-tag" style="--tc:#3dd9c6">SSE</span>
+          <span class="hc-tag" style="--tc:#3dd9c6">Live</span>
+          <span class="hc-tag" style="--tc:#3dd9c6">Transparent</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hc-feature-card">
+      <div class="hc-feature-bg" style="background: radial-gradient(circle at 50% 60%, #8b5cf618 0%, transparent 70%)"></div>
+      <div class="hc-feature-icon" style="color:#8b5cf6">👥</div>
+      <div class="hc-feature-name">Team Orchestration</div>
+      <div class="hc-feature-tagline">Coordinate multi-agent collaboration</div>
+      <div class="hc-feature-body">
+        <p>A lead agent decomposes complex problems and delegates sub-tasks to specialized agents, synthesizing a unified final answer.</p>
+        <div class="hc-tag-row">
+          <span class="hc-tag" style="--tc:#8b5cf6">Agents</span>
+          <span class="hc-tag" style="--tc:#8b5cf6">Delegation</span>
+          <span class="hc-tag" style="--tc:#8b5cf6">Synthesis</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Section 4: Problem snapshot tilt cards ── -->
+<div class="hc-section">
+  <div class="hc-section-label">Recent Activity</div>
+  <div class="hc-grid hc-grid-2">
+
+    <div class="hc-snapshot-card" data-tilt>
+      <div class="hc-snap-accent" style="background:var(--teal)"></div>
+      <div class="hc-snap-top">
+        <span class="hc-snap-badge" style="--sb:#3dd9c6">Solved</span>
+        <span class="hc-snap-time">Today, 14:32</span>
+      </div>
+      <div class="hc-snap-title">Optimize database query execution plan</div>
+      <div class="hc-snap-body">
+        Analyzed 3 competing strategies: index restructuring, query rewrite, and caching layers. Selected hybrid approach with 40% latency reduction.
+      </div>
+      <div class="hc-snap-footer">
+        <div class="hc-snap-agent"><span>🧠</span> Strategist + Analyst</div>
+        <div class="hc-snap-thoughts">12 thought nodes</div>
+      </div>
+      <div class="hc-snap-overlay">
+        <div class="hc-snap-overlay-content">
+          <div class="hc-snap-result-label">Key Insight</div>
+          <div class="hc-snap-result-text">"Composite index on (user_id, created_at) eliminates full table scan — 40× speedup observed in benchmark."</div>
+          <a href="/problems" class="hc-cta hc-cta-sm">Open Full Reasoning →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hc-snapshot-card" data-tilt>
+      <div class="hc-snap-accent" style="background:var(--copper)"></div>
+      <div class="hc-snap-top">
+        <span class="hc-snap-badge" style="--sb:#e8895a">Running</span>
+        <span class="hc-snap-time">Today, 15:01</span>
+      </div>
+      <div class="hc-snap-title">Design fault-tolerant microservice architecture</div>
+      <div class="hc-snap-body">
+        Evaluating circuit breakers, bulkhead patterns and retry strategies across distributed components for a high-availability target of 99.99%.
+      </div>
+      <div class="hc-snap-footer">
+        <div class="hc-snap-agent"><span>⚡</span> Optimizer + Validator</div>
+        <div class="hc-snap-thoughts">7 thought nodes</div>
+      </div>
+      <div class="hc-snap-overlay">
+        <div class="hc-snap-overlay-content">
+          <div class="hc-snap-result-label">Current Branch</div>
+          <div class="hc-snap-result-text">"Evaluating Saga pattern vs 2PC for distributed transactions — leaning toward Saga for loose coupling…"</div>
+          <a href="/problems" class="hc-cta hc-cta-sm">Watch Live →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+/* ── Tilt effect for snapshot cards ── */
+document.querySelectorAll('[data-tilt]').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width  - 0.5;
+    const y = (e.clientY - r.top)  / r.height - 0.5;
+    card.style.transform = `perspective(600px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}{{ problem.title }} — AI Team Platform{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <a href="/" class="back-link">← Dashboard</a>
+    <h1 class="page-title">{{ problem.title }}</h1>
+    <div class="problem-meta-row">
+      <div class="problem-agent-badge" style="--agent-color: {{ problem.agent_color or '#00f5d4' }}">
+        <span>{{ problem.agent_avatar or '🤖' }}</span>
+        <span>{{ problem.agent_name or 'Unknown' }}</span>
+      </div>
+      <span class="problem-status status-{{ problem.status }}" id="page-status">{{ problem.status }}</span>
+      <span class="problem-date">{{ problem.created_at[:10] }}</span>
+    </div>
+  </div>
+  {% if problem.status in ['pending', 'failed'] %}
+  <button class="btn btn-primary" id="run-btn">▶ Run Team</button>
+  {% endif %}
+</div>
+
+<div class="problem-layout">
+
+  <!-- ── LEFT: Problem + Solution ── -->
+  <div class="problem-main">
+
+    <!-- Problem description -->
+    <div class="content-card">
+      <div class="content-card-title">Problem Description</div>
+      <div class="problem-full-desc">{{ problem.description }}</div>
+    </div>
+
+    <!-- Live stream feed -->
+    <div class="content-card" id="stream-card" {% if problem.status not in ['pending','running'] %}style="display:none"{% endif %}>
+      <div class="content-card-title">
+        <span>Live Reasoning Feed</span>
+        <div class="spinner-inline hidden" id="stream-spinner"></div>
+      </div>
+      <div class="stream-feed" id="stream-feed">
+        <div class="stream-placeholder">Waiting for stream…</div>
+      </div>
+    </div>
+
+    <!-- Solution -->
+    {% if problem.solution %}
+    <div class="content-card solution-card" id="solution-card">
+      <div class="content-card-title">
+        <span>✦ Final Answer</span>
+        <span class="confidence-badge">Confidence {{ "%.0f"|format(problem.solution.confidence * 100) }}%</span>
+      </div>
+      <div class="solution-summary">{{ problem.solution.summary }}</div>
+      <div class="solution-content">{{ problem.solution.content }}</div>
+      <div class="solution-meta">
+        <span>{{ problem.solution.total_api_calls }} API calls</span>
+        <span>Solved {{ problem.solved_at[:10] if problem.solved_at }}</span>
+      </div>
+    </div>
+    {% else %}
+    <div class="content-card solution-card hidden" id="solution-card">
+      <div class="content-card-title">
+        <span>✦ Final Answer</span>
+        <span class="confidence-badge" id="solution-confidence"></span>
+      </div>
+      <div class="solution-summary" id="solution-summary"></div>
+      <div class="solution-content" id="solution-content"></div>
+      <div class="solution-meta" id="solution-meta"></div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- ── RIGHT: Agent runs ── -->
+  <aside class="problem-side">
+    <div class="section-header"><span class="section-title">Agent Reasoning</span></div>
+
+    <div class="runs-list" id="runs-list">
+      {% for run in problem.runs %}
+      <div class="run-card run-{{ run.status }}" data-sub-id="{{ run.sub_agent_id }}">
+        <div class="run-card-header">
+          <span class="run-avatar">{{ run.sub_agent_avatar or '🔬' }}</span>
+          <div class="run-info">
+            <div class="run-name">{{ run.sub_agent_name }}</div>
+            <div class="run-subtask">{{ run.subtask[:60] }}{% if run.subtask|length > 60 %}…{% endif %}</div>
+          </div>
+          <span class="run-score">{{ "%.2f"|format(run.final_score) }}</span>
+        </div>
+        {% if run.conclusion %}
+        <div class="run-conclusion">{{ run.conclusion[:180] }}{% if run.conclusion|length > 180 %}…{% endif %}</div>
+        {% endif %}
+        <div class="run-path-toggle" onclick="togglePath(this)">
+          Show reasoning path ▸
+        </div>
+        <div class="run-path hidden">
+          {% for step in run.reasoning_path %}
+          <div class="path-node">
+            <span class="path-node-num">{{ loop.index }}</span>
+            <span class="path-node-text">{{ step }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+      <div class="empty-runs" id="empty-runs">No runs yet. Click "Run Team" to start.</div>
+      {% endfor %}
+    </div>
+  </aside>
+</div>
+
+<script>
+  const PROBLEM_ID     = {{ problem.id }};
+  const PROBLEM_STATUS = "{{ problem.status }}";
+</script>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/problem.js') }}"></script>
+{% endblock %}

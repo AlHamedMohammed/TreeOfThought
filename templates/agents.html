@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+{% block title %}Agents — AI Team Platform{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-left">
+    <h1 class="page-title">Agent Teams</h1>
+    <p class="page-subtitle">Build and manage your AI teams. Each team has a main coordinator and specialist sub-agents.</p>
+  </div>
+  <button class="btn btn-primary" id="create-agent-btn">＋ New Team</button>
+</div>
+
+<div class="agents-layout" id="agents-container">
+  {% for agent in agents %}
+  <div class="agent-panel" data-id="{{ agent.id }}" style="--agent-color: {{ agent.color }}">
+    <div class="agent-panel-header">
+      <div class="agent-panel-identity">
+        <span class="agent-panel-avatar">{{ agent.avatar }}</span>
+        <div>
+          <div class="agent-panel-name">{{ agent.name }}</div>
+          <div class="agent-panel-role">{{ agent.role }}</div>
+        </div>
+      </div>
+      <div class="agent-panel-actions">
+        <button class="icon-btn" title="Edit" onclick="editAgent({{ agent.id }})">✎</button>
+        <button class="icon-btn danger" title="Delete" onclick="deleteAgent({{ agent.id }} '{{ agent.name }}')">✕</button>
+      </div>
+    </div>
+
+    <div class="agent-panel-meta">
+      <span class="meta-tag">{{ agent.model.split('/')[-1] }}</span>
+      <span class="meta-tag">{{ agent.strategy.upper() }}</span>
+      <span class="meta-tag">{{ agent.problem_count }} problems</span>
+    </div>
+
+    {% if agent.description %}
+    <div class="agent-panel-desc">{{ agent.description }}</div>
+    {% endif %}
+
+    <!-- Sub-agents -->
+    <div class="sub-agents-section">
+      <div class="sub-agents-header">
+        <span class="sub-agents-title">Sub-Agents ({{ agent.sub_agents|length }})</span>
+        <button class="btn btn-sm btn-outline" onclick="openAddSubAgent({{ agent.id }})">＋ Add</button>
+      </div>
+      <div class="sub-agents-list" id="subs-{{ agent.id }}">
+        {% for sub in agent.sub_agents %}
+        <div class="sub-agent-card" data-id="{{ sub.id }}">
+          <div class="sub-agent-card-top">
+            <span class="sub-agent-avatar">{{ sub.avatar }}</span>
+            <div class="sub-agent-info">
+              <div class="sub-agent-name">{{ sub.name }}</div>
+              <div class="sub-agent-spec">{{ sub.specialization }}</div>
+            </div>
+            <button class="icon-btn danger sub-del-btn" title="Remove" onclick="deleteSubAgent({{ sub.id }}, '{{ sub.name }}')">✕</button>
+          </div>
+          <div class="sub-agent-model">{{ sub.model.split('/')[-1] }} · {{ sub.strategy }}</div>
+          {% if sub.system_prompt %}
+          <div class="sub-agent-prompt">{{ sub.system_prompt[:80] }}{% if sub.system_prompt|length > 80 %}…{% endif %}</div>
+          {% endif %}
+        </div>
+        {% else %}
+        <div class="empty-subs" id="empty-subs-{{ agent.id }}">No sub-agents yet. Add one above.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="empty-agents" id="empty-agents">
+    <div class="empty-agents-icon">◈</div>
+    <div class="empty-agents-title">No teams yet</div>
+    <div class="empty-agents-sub">Create your first AI team to start solving problems</div>
+    <button class="btn btn-primary" onclick="document.getElementById('create-agent-btn').click()">＋ Create Team</button>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- ── Create/Edit Agent Modal ── -->
+<div class="modal hidden" id="agent-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span class="modal-title" id="agent-modal-title">New Team</span>
+      <button class="icon-btn" onclick="closeModal('agent-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="agent-modal-id"/>
+
+      <div class="form-row">
+        <div class="field-group" style="flex:1">
+          <label class="field-label">Team Name *</label>
+          <input type="text" id="agent-name" class="field-input" placeholder="e.g. Research Team"/>
+        </div>
+        <div class="field-group" style="width:80px">
+          <label class="field-label">Avatar</label>
+          <input type="text" id="agent-avatar" class="field-input" maxlength="2" placeholder="🤖"/>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Role</label>
+        <select id="agent-role" class="field-select">
+          {% for r in roles %}
+          <option value="{{ r }}">{{ r }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Description</label>
+        <textarea id="agent-desc" class="field-textarea" rows="2" placeholder="What does this team specialise in?"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="field-group" style="flex:1">
+          <label class="field-label">Coordinator Model</label>
+          <select id="agent-model" class="field-select">
+            {% for m in models %}
+            <option value="{{ m.id }}">{{ m.name }} — {{ m.badge }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field-group" style="width:130px">
+          <label class="field-label">Strategy</label>
+          <select id="agent-strategy" class="field-select">
+            <option value="beam">Beam</option>
+            <option value="bfs">BFS</option>
+            <option value="dfs">DFS</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Accent Colour</label>
+        <div class="color-swatches">
+          <button class="swatch active" data-color="#00f5d4" style="background:#00f5d4"></button>
+          <button class="swatch" data-color="#7b2fff" style="background:#7b2fff"></button>
+          <button class="swatch" data-color="#f59e0b" style="background:#f59e0b"></button>
+          <button class="swatch" data-color="#ef4444" style="background:#ef4444"></button>
+          <button class="swatch" data-color="#22c55e" style="background:#22c55e"></button>
+          <button class="swatch" data-color="#3b82f6" style="background:#3b82f6"></button>
+          <input type="color" id="agent-color-custom" value="#00f5d4" class="color-input-custom"/>
+        </div>
+        <input type="hidden" id="agent-color" value="#00f5d4"/>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('agent-modal')">Cancel</button>
+      <button class="btn btn-primary" id="save-agent-btn">Save Team</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Add Sub-Agent Modal ── -->
+<div class="modal hidden" id="sub-agent-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <span class="modal-title">Add Sub-Agent</span>
+      <button class="icon-btn" onclick="closeModal('sub-agent-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="sub-parent-id"/>
+
+      <div class="form-row">
+        <div class="field-group" style="flex:1">
+          <label class="field-label">Name *</label>
+          <input type="text" id="sub-name" class="field-input" placeholder="e.g. Data Analyst"/>
+        </div>
+        <div class="field-group" style="width:80px">
+          <label class="field-label">Avatar</label>
+          <input type="text" id="sub-avatar" class="field-input" maxlength="2" placeholder="🔬"/>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Specialization</label>
+        <select id="sub-spec" class="field-select">
+          {% for s in specializations %}
+          <option value="{{ s }}">{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">System Prompt</label>
+        <textarea id="sub-prompt" class="field-textarea" rows="2"
+                  placeholder="Define this agent's persona and focus…"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="field-group" style="flex:1">
+          <label class="field-label">Model</label>
+          <select id="sub-model" class="field-select">
+            {% for m in models %}
+            <option value="{{ m.id }}">{{ m.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field-group" style="width:120px">
+          <label class="field-label">Strategy</label>
+          <select id="sub-strategy" class="field-select">
+            <option value="beam">Beam</option>
+            <option value="bfs">BFS</option>
+            <option value="dfs">DFS</option>
+          </select>
+        </div>
+      </div>
+
+      <details class="advanced-section">
+        <summary class="advanced-toggle">ToT Parameters</summary>
+        <div class="advanced-body">
+          <div class="form-row">
+            <div class="field-group" style="flex:1">
+              <label class="field-label">Candidates <span class="param-val" id="pv-cand">3</span></label>
+              <input type="range" class="param-slider" id="sub-candidates" min="2" max="6" value="3"/>
+            </div>
+            <div class="field-group" style="flex:1">
+              <label class="field-label">Max Depth <span class="param-val" id="pv-depth">3</span></label>
+              <input type="range" class="param-slider" id="sub-depth" min="1" max="6" value="3"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field-group" style="flex:1">
+              <label class="field-label">Beam Width <span class="param-val" id="pv-beam">2</span></label>
+              <input type="range" class="param-slider" id="sub-beam" min="1" max="5" value="2"/>
+            </div>
+            <div class="field-group" style="flex:1">
+              <label class="field-label">Node Budget <span class="param-val" id="pv-nodes">25</span></label>
+              <input type="range" class="param-slider" id="sub-nodes" min="10" max="60" step="5" value="25"/>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('sub-agent-modal')">Cancel</button>
+      <button class="btn btn-primary" id="save-sub-btn">Add Sub-Agent</button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/agents.js') }}"></script>
+{% endblock %}
